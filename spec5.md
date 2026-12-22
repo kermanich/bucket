@@ -39,7 +39,7 @@ A small stateless Rust program on each node that runs a user of a bucket. It che
 ## 5. `Volume` class `replicated`
 
 - A block device per volume, with an exclusive lock, mounted by the node agent through the kernel client.
-- **Cut-off:** the old node's client is put on Ceph's blocklist, and only a confirmed entry counts as proof. The entry stays until that machine has booted again.
+- **Cut-off:** the old node's client is put on Ceph's blocklist, and only a confirmed entry counts as proof. The entry names exactly that client and stays for five years. After a restart the machine is a new client.
 - Encryption above Ceph, as for local volumes.
 - Snapshots and backup to a `Bucket` in another place.
 
